@@ -17,7 +17,7 @@ jobs:
       publications: ${{ steps.filter.outputs.changes }}
       illustrated: ${{ steps.illustrated.outputs.duskara_illustrated }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       
       - uses: dorny/paths-filter@v2
         id: filter
@@ -25,16 +25,6 @@ jobs:
           filters: |
             duskara_compendium:
               - 'sources/duskara_compendium/**'
-            duskara_ttrpg:
-              - 'sources/duskara_ttrpg/**'
-            duskara_stormtide:
-              - 'sources/stormtide/**'
-            echoes_in_the_wind:
-              - 'sources/echoes_in_the_wind/**'
-            whispers_of_dusk:
-              - 'sources/whispers_of_dusk/**'
-            children_of_the_twilight:
-              - 'sources/children_of_the_twilight/**'
             fragments_of_the_twilight_codex:
               - 'sources/fragments_of_the_twilight_codex/**'
             duskaran_names_guidelines:
@@ -45,6 +35,10 @@ jobs:
               - 'sources/worldbuilding/duskaran_gazetteer.md'
             duskaran_daybook:
               - 'sources/worldbuilding/duskaran_daybook.md'
+            the_weight_of_wind:
+              - 'sources/fiction/the_weight_of_wind/**'
+            the_shape_of_wings:
+              - 'sources/fiction/the_shape_of_wings/**'
 
       # Duskara Illustrated is not a Quarto book: it comes already built, so it has its own filter and job
       - uses: dorny/paths-filter@v2
@@ -66,7 +60,7 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
       
@@ -77,26 +71,6 @@ jobs:
             duskara_compendium)
               echo "source_dir=sources/duskara_compendium" >> $GITHUB_OUTPUT
               echo "source_file=duskara_compendium.md" >> $GITHUB_OUTPUT
-              ;;
-            duskara_ttrpg)
-              echo "source_dir=sources/duskara_ttrpg" >> $GITHUB_OUTPUT
-              echo "source_file=duskara_ttrpg.md" >> $GITHUB_OUTPUT
-              ;;
-            duskara_stormtide)
-              echo "source_dir=sources/stormtide" >> $GITHUB_OUTPUT
-              echo "source_file=duskara_stormtide.md" >> $GITHUB_OUTPUT
-              ;;
-            echoes_in_the_wind)
-              echo "source_dir=sources/echoes_in_the_wind" >> $GITHUB_OUTPUT
-              echo "source_file=echoes_in_the_wind.md" >> $GITHUB_OUTPUT
-              ;;
-            whispers_of_dusk)
-              echo "source_dir=sources/whispers_of_dusk" >> $GITHUB_OUTPUT
-              echo "source_file=whispers_of_dusk.md" >> $GITHUB_OUTPUT
-              ;;
-            children_of_the_twilight)
-              echo "source_dir=sources/children_of_the_twilight" >> $GITHUB_OUTPUT
-              echo "source_file=children_of_the_twilight.md" >> $GITHUB_OUTPUT
               ;;
             fragments_of_the_twilight_codex)
               echo "source_dir=sources/fragments_of_the_twilight_codex" >> $GITHUB_OUTPUT
@@ -117,6 +91,10 @@ jobs:
             duskaran_daybook)
               echo "source_dir=sources/worldbuilding" >> $GITHUB_OUTPUT
               echo "source_file=duskaran_daybook.md" >> $GITHUB_OUTPUT
+              ;;
+            the_weight_of_wind|the_shape_of_wings)
+              echo "source_dir=sources/fiction/${{ matrix.publication }}" >> $GITHUB_OUTPUT
+              echo "source_file=${{ matrix.publication }}.md" >> $GITHUB_OUTPUT
               ;;
           esac
       
@@ -221,7 +199,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Extract metadata from book.yml
         id: get_metadata
@@ -272,3 +250,24 @@ jobs:
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Tell the website (projectduskara/projectduskara.github.io) to rebuild with the new versions.
+  # Needs the secret SITE_DISPATCH_TOKEN: a fine-grained token with Contents read and write on that repo.
+  notify-site:
+    needs: [build-and-release, release-illustrated]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send books-released to the website repo
+        env:
+          SITE_DISPATCH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$SITE_DISPATCH_TOKEN" ]; then
+            echo "No SITE_DISPATCH_TOKEN: the website rebuilds at its nightly run."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $SITE_DISPATCH_TOKEN" \
+            https://api.github.com/repos/projectduskara/projectduskara.github.io/dispatches \
+            -d '{"event_type":"books-released"}'
