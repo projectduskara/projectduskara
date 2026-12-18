@@ -1,9 +1,9 @@
 ---
 title: Duskaran Gazetteer
 subtitle: Places of the Living Edge
-version: 1.5.7
-date: 2026-10-20
-latest_update: "The plateau caravan of Liko-Luŋga and the Wind Temple of its scarp, from The Weight of Wind."
+version: 1.5.8
+date: 2026-12-18
+latest_update: "The distance from Hamada-Kuu to the Pale Arc is measured to its midpoint at alama 23,000."
 ---
 
 # Introduction
@@ -908,6 +908,7 @@ The names that these replace in older texts are listed in CANON_REMAPPING.md, in
   - Local sheet Liko-Luŋga and Bantay-Hanga: the two waters of the terraces. The main channel waters the floor from the settling basin; a catch channel along the last terrace wall takes the runoff of the scarp for the terraces of the slope.
   - Proposals of the plates of Duskara Illustrated confirmed by the author. Distances and Travel: a storm haven at each day of travel on the tracks of the open ground. The Deep Roads: the gate hall, the carts, the markers, the Thread and the judge. Birni: its council has the usual seven seats, it is the seat of the Assembly, and its plan. Tafki-Kuu: closed reservoirs under the city, the gate in the city, the bells as relays. Bantay-Hanga: the plan of the house. Local sheet: the size of Liko-Luŋga, its terraces and its weirs. The Storm Walls and The Surging Ice: the heartland tongues reach about 10 km into the belt, as the terrain model and the local sheet already showed.
 - 1.5.7: Local sheet Liko-Luŋga and Bantay-Hanga: the plateau caravan of the ice harvesters, and a note on the Wind Temple of the scarp and its wall, from *The Weight of Wind* (Chapters 5 and 8). No change to the tables or the map data.
+- 1.5.8: The distances table now identifies the midpoint of the Pale Arc (alama 23,000) as the destination 17,000 km from Hamada-Kuu. Distances, travel times and map data are unchanged.
 
 # License
 
