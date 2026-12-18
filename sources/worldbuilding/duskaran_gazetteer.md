@@ -794,7 +794,7 @@ Reading (a) of the Pale Arc is against what every Duskaran learns: that the glac
 | Hamada-Kuu | the south pole | 7,000 | 9 Cycles (0.9 years) |
 | Bundok-Kuu | the north pole | 7,000 | 9 Cycles (0.9 years) |
 | Hamada-Kuu | the point opposite the Bahari | 17,000 | 23 Cycles (2.2 years) |
-| Hamada-Kuu | mark 1, The Pale Arc | 17,000 | 23 Cycles (2.2 years) |
+| Hamada-Kuu | mark 1, midpoint of the Pale Arc (alama 23,000) | 17,000 | 23 Cycles (2.2 years) |
 | Hamada-Kuu | mark 2, The Straight Line | 16,450 | 22 Cycles (2.1 years) |
 | Hamada-Kuu | mark 3, The Warm Point | 2,900 | 4 Cycles (0.4 years) |
 | Bundok-Kuu | mark 4, The Ring | 13,700 | 18 Cycles (1.8 years) |
